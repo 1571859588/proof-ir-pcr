@@ -19,6 +19,7 @@ scripts/             reproducible HWMCC and RTL pipeline drivers
 lean/                Lean 4 core soundness encoding
 benchmarks/          compact AIGER benchmark snapshot used by the pipeline
 results/             compact evidence snapshots from successful runs
+slides/              experiment-report presentation
 artifacts/           timestamped models, certificates, PCR graphs, and logs
 external/            reviewed third-party tools and benchmark repositories
 docs/                research brief, implementation plan, and validation report
