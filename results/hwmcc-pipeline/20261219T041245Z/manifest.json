@@ -1,0 +1,69 @@
+{
+  "timestamp": "20261219T041245Z",
+  "image": "gipsyh/ric3:1.6",
+  "models": [
+    "benchmarks/hwmcc24/simple_MAC_no_stall.aig",
+    "benchmarks/hwmcc24/vpipe_arb_start.aig",
+    "benchmarks/hwmcc24/simple_MAC_stall.aig",
+    "benchmarks/hwmcc24/vpipe_arb_start_stall.aig",
+    "benchmarks/hwmcc24/3_stage_pipe_nop.aig"
+  ],
+  "results": [
+    {
+      "case": "case01_simple_MAC_no_stall",
+      "model": "benchmarks/hwmcc24/simple_MAC_no_stall.aig",
+      "witness": "artifacts/hwmcc-pipeline/20261219T041245Z/case01_simple_MAC_no_stall.aag",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "certifaiger_return_code": 0,
+      "pcr_graph": "artifacts/hwmcc-pipeline/20261219T041245Z/case01_simple_MAC_no_stall.pcr.json",
+      "pcr_return_code": 0,
+      "passed": true
+    },
+    {
+      "case": "case02_vpipe_arb_start",
+      "model": "benchmarks/hwmcc24/vpipe_arb_start.aig",
+      "witness": "artifacts/hwmcc-pipeline/20261219T041245Z/case02_vpipe_arb_start.aag",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "certifaiger_return_code": 0,
+      "pcr_graph": "artifacts/hwmcc-pipeline/20261219T041245Z/case02_vpipe_arb_start.pcr.json",
+      "pcr_return_code": 0,
+      "passed": true
+    },
+    {
+      "case": "case03_simple_MAC_stall",
+      "model": "benchmarks/hwmcc24/simple_MAC_stall.aig",
+      "witness": "artifacts/hwmcc-pipeline/20261219T041245Z/case03_simple_MAC_stall.aag",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "certifaiger_return_code": 0,
+      "pcr_graph": "artifacts/hwmcc-pipeline/20261219T041245Z/case03_simple_MAC_stall.pcr.json",
+      "pcr_return_code": 0,
+      "passed": true
+    },
+    {
+      "case": "case04_vpipe_arb_start_stall",
+      "model": "benchmarks/hwmcc24/vpipe_arb_start_stall.aig",
+      "witness": "artifacts/hwmcc-pipeline/20261219T041245Z/case04_vpipe_arb_start_stall.aag",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "certifaiger_return_code": 0,
+      "pcr_graph": "artifacts/hwmcc-pipeline/20261219T041245Z/case04_vpipe_arb_start_stall.pcr.json",
+      "pcr_return_code": 0,
+      "passed": true
+    },
+    {
+      "case": "case05_3_stage_pipe_nop",
+      "model": "benchmarks/hwmcc24/3_stage_pipe_nop.aig",
+      "witness": "artifacts/hwmcc-pipeline/20261219T041245Z/case05_3_stage_pipe_nop.aag",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "certifaiger_return_code": 0,
+      "pcr_graph": "artifacts/hwmcc-pipeline/20261219T041245Z/case05_3_stage_pipe_nop.pcr.json",
+      "pcr_return_code": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

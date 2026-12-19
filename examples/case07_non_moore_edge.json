@@ -1,0 +1,26 @@
+{
+  "models": {
+    "COMPOSITION": {
+      "states": ["c0"],
+      "initial_states": ["c0"],
+      "transitions": [["c0", "c0"]],
+      "bad_states": []
+    }
+  },
+  "root": "root",
+  "nodes": {
+    "root": {
+      "rule": "CONTRACT",
+      "obligation": {
+        "model": "COMPOSITION",
+        "property": "composition_safe",
+        "assumptions": [],
+        "depth": {"kind": "U"}
+      },
+      "children": [],
+      "contract_edges": [
+        {"source": "A", "target": "B", "delay": 1, "is_moore": false}
+      ]
+    }
+  }
+}

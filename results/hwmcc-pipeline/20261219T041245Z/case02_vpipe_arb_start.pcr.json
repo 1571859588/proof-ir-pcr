@@ -1,0 +1,31 @@
+{
+  "models": {
+    "9e40410da5a09052babbea70b6b6c7c43259ba41ff6784482fe45d28fa24d11d": {
+      "format": "aiger",
+      "path": "../../../benchmarks/hwmcc24/vpipe_arb_start.aig",
+      "sha256": "9e40410da5a09052babbea70b6b6c7c43259ba41ff6784482fe45d28fa24d11d"
+    }
+  },
+  "root": "aiger_leaf",
+  "nodes": {
+    "aiger_leaf": {
+      "rule": "LEAF_AIGER",
+      "obligation": {
+        "model": "9e40410da5a09052babbea70b6b6c7c43259ba41ff6784482fe45d28fa24d11d",
+        "property": "aiger:bad",
+        "assumptions": [],
+        "depth": {
+          "kind": "U"
+        }
+      },
+      "children": [],
+      "evidence": {
+        "format": "certifaiger",
+        "model_path": "../../../benchmarks/hwmcc24/vpipe_arb_start.aig",
+        "witness_path": "case02_vpipe_arb_start.aag",
+        "model_sha256": "9e40410da5a09052babbea70b6b6c7c43259ba41ff6784482fe45d28fa24d11d",
+        "witness_sha256": "2160e7506ccd31807bc399b5188f47fe15f2b5bcd7ff78a4c0e65ec4e6a8e93a"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "models": {
+    "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2": {
+      "format": "aiger",
+      "path": "simple_safe_counter.aig",
+      "sha256": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2"
+    }
+  },
+  "root": "aiger_leaf",
+  "nodes": {
+    "aiger_leaf": {
+      "rule": "LEAF_AIGER",
+      "obligation": {
+        "model": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2",
+        "property": "aiger:bad",
+        "assumptions": [],
+        "depth": {
+          "kind": "U"
+        }
+      },
+      "children": [],
+      "evidence": {
+        "format": "certifaiger",
+        "model_path": "simple_safe_counter.aig",
+        "witness_path": "simple_safe_counter.aag",
+        "model_sha256": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2",
+        "witness_sha256": "6aa3e128148b8c088ea2f02c0d6c19d54bfa50f2743f2cdc184f16dc11f094b7"
+      }
+    }
+  }
+}

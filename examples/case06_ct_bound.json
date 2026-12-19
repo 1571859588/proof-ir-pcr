@@ -1,0 +1,40 @@
+{
+  "models": {
+    "M_B": {
+      "states": ["b0", "b1", "b2", "b3", "bad"],
+      "initial_states": ["b0"],
+      "transitions": [
+        ["b0", "b1"],
+        ["b1", "b2"],
+        ["b2", "b3"],
+        ["b3", "bad"],
+        ["bad", "bad"]
+      ],
+      "bad_states": ["bad"]
+    }
+  },
+  "root": "root",
+  "nodes": {
+    "root": {
+      "rule": "PROMOTION_CT",
+      "obligation": {
+        "model": "M_B",
+        "property": "no_bad_state",
+        "assumptions": [],
+        "depth": {"kind": "U"}
+      },
+      "children": ["bmc"]
+    },
+    "bmc": {
+      "rule": "LEAF_BMC",
+      "obligation": {
+        "model": "M_B",
+        "property": "no_bad_state",
+        "assumptions": [],
+        "depth": {"kind": "B", "bound": 3}
+      },
+      "children": [],
+      "depth_bound": 3
+    }
+  }
+}

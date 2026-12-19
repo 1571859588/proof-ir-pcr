@@ -1,0 +1,42 @@
+{
+  "models": {
+    "M_A": {
+      "states": ["s0", "s1", "s2", "s3"],
+      "initial_states": ["s0"],
+      "transitions": [
+        ["s0", "s0"],
+        ["s0", "s1"],
+        ["s1", "s1"],
+        ["s1", "s0"],
+        ["s2", "s3"],
+        ["s3", "s3"]
+      ],
+      "bad_states": ["s3"]
+    }
+  },
+  "root": "root",
+  "nodes": {
+    "root": {
+      "rule": "PROMOTION_IND",
+      "obligation": {
+        "model": "M_A",
+        "property": "no_bad_state",
+        "assumptions": [],
+        "depth": {"kind": "U"}
+      },
+      "children": ["bmc"],
+      "induction_k": 2
+    },
+    "bmc": {
+      "rule": "LEAF_BMC",
+      "obligation": {
+        "model": "M_A",
+        "property": "no_bad_state",
+        "assumptions": [],
+        "depth": {"kind": "B", "bound": 2}
+      },
+      "children": [],
+      "depth_bound": 2
+    }
+  }
+}

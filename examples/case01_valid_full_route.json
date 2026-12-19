@@ -1,0 +1,60 @@
+{
+  "models": {
+    "M_A": {
+      "states": ["s0", "s1", "s2", "s3"],
+      "initial_states": ["s0"],
+      "transitions": [
+        ["s0", "s0"],
+        ["s0", "s1"],
+        ["s1", "s1"],
+        ["s1", "s0"],
+        ["s2", "s3"],
+        ["s3", "s3"]
+      ],
+      "bad_states": ["s3"]
+    },
+    "A1": {
+      "states": ["a_ok", "a_err"],
+      "initial_states": ["a_ok"],
+      "transitions": [
+        ["a_ok", "a_ok"],
+        ["a_err", "a_err"]
+      ],
+      "bad_states": ["a_err"]
+    }
+  },
+  "root": "root",
+  "nodes": {
+    "root": {
+      "rule": "SIMULATION",
+      "obligation": {
+        "model": "M_A",
+        "property": "no_bad_state",
+        "assumptions": [],
+        "depth": {"kind": "U"}
+      },
+      "children": ["abstract"],
+      "refinement": {
+        "source_model": "M_A",
+        "target_model": "A1",
+        "pairs": [
+          ["s0", "a_ok"],
+          ["s1", "a_ok"],
+          ["s2", "a_err"],
+          ["s3", "a_err"]
+        ]
+      }
+    },
+    "abstract": {
+      "rule": "LEAF_AIGER",
+      "obligation": {
+        "model": "A1",
+        "property": "no_bad_state",
+        "assumptions": [],
+        "depth": {"kind": "U"}
+      },
+      "children": [],
+      "invariant": ["a_ok"]
+    }
+  }
+}

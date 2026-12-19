@@ -1,0 +1,12 @@
+{
+  "accepted": true,
+  "error_code": null,
+  "reason": "valid",
+  "log": [
+    "node aiger_leaf: checking rule LEAF_AIGER",
+    "node aiger_leaf: checking external AIGER evidence with /mnt/gfs/nyt1/sci/proof-ir-pcr/external/certifaiger/bin/certifaiger",
+    "node aiger_leaf: Certifaiger returned 0",
+    "node aiger_leaf: Certifaiger output: Certify Model Checking Witnesses in AIGER\n11.0.0 \nReading shared literal mapping\nFound symbol table mapping = for 57 literals\nReading transition literal mapping\nNo intervention mapping found, using default",
+    "node aiger_leaf: accepted rule LEAF_AIGER"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "20261219T041255Z",
+  "rtl": "examples/rtl/simple_safe_counter.v",
+  "aiger": "artifacts/rtl-pipeline/20261219T041255Z/simple_safe_counter.aig",
+  "witness": "artifacts/rtl-pipeline/20261219T041255Z/simple_safe_counter.aag",
+  "yosys_return_code": 0,
+  "ric3_return_code": 0,
+  "certifaiger_return_code": 0,
+  "pcr_graph": "artifacts/rtl-pipeline/20261219T041255Z/pcr_graph.json",
+  "pcr_return_code": 0,
+  "passed": true
+}
