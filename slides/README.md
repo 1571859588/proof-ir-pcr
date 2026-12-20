@@ -3,6 +3,7 @@
 This directory contains the current experiment-report deck:
 
 - `proof-ir-pcr-experiments.pptx`
+- `build_experiment_deck.py`
 
 It also contains a Chinese terminology deck:
 
@@ -18,7 +19,8 @@ The deck summarizes:
 6. the Lean 4 soundness theorem,
 7. current limitations and next steps.
 
-The report also includes supporting diagrams for the PCR proof graph, the
-benchmark solve-time distribution, and the Lean theorem structure.
+The current deck uses a minimal white layout with restrained blue accents. It
+includes supporting diagrams for the PCR proof graph, the evidence toolchain,
+the benchmark timing data, the RTL path, and the Lean theorem structure.
 
 The measured data are taken from the verified result snapshots under `results/`.
