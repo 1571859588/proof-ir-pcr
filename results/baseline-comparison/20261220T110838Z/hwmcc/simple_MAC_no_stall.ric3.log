@@ -1,0 +1,45 @@
+[11:08:39 INFO] the model to be checked: /work/benchmarks/hwmcc24/simple_MAC_no_stall.aig
+[11:08:39 INFO] origin ts has 235 vars, 28 inputs, 27 latches, 271 clauses, 3 constraints
+[11:08:39 INFO] trivial simplified ts: 95 vars, 27 inputs, 26 latches, 215 clauses, 3 constraints
+[11:08:39 INFO] scorr: eliminates 1 latchs out of 26 in 0.02s
+[11:08:39 INFO] scorr: simplified ts: 92 vars, 27 inputs, 25 latches, 212 clauses, 3 constraints
+[11:08:39 INFO] frts: eliminates 1 out of 92 vars in 0.00s
+[11:08:39 INFO] frts: simplified ts: 91 vars, 27 inputs, 25 latches, 210 clauses, 3 constraints
+[11:08:39 INFO] preprocessed ts has 91 vars, 27 inputs, 25 latches, 210 clauses, 3 constraints
+[11:08:39 INFO] IC3 found no counterexample up to depth 0
+[11:08:39 INFO] IC3 found no counterexample up to depth 1
+[11:08:39 INFO] IC3 found no counterexample up to depth 2
+[11:08:39 INFO] IC3 found no counterexample up to depth 3
+[11:08:39 INFO] IC3 proved the property
+[11:08:39 INFO] obligations: [0, 0, 0, 0, 0, 32]
+[11:08:39 INFO] frames [6]: 25 1 1 0 34 0 
+[11:08:39 INFO] SolverStatistic {
+    num_solve: 279,
+    avg_solve_time: 4.005µs,
+    avg_decide_var: 0.642974,
+    num_simplify_subsume: 0,
+    num_simplify_self_subsume: 0,
+}
+[11:08:39 INFO] Statistic {
+    time: 0.03s,
+    num_mic: 37,
+    avg_mic_cube_len: 2.864865,
+    avg_po_cube_len: 10.780488,
+    mic_drop: success: 3, fail: 103, success rate: 2.83%,
+    num_down: 106,
+    num_down_sat: 98,
+    ctp: success: 0, fail: 34, success rate: 0.00%,
+    block: Block {
+        overall_time: 2.289768ms,
+        get_bad_time: 13 times in 79.139000µs,
+        blocked_time: 57 times in 280.349000µs,
+        get_pred_time: 971.339µs,
+        mic_time: 1.173735ms,
+        push_time: 166.876µs,
+    },
+    overall_propagate_time: 170.74µs,
+    xor_gen: success: 0, fail: 0, success rate: NaN%,
+    num_auxiliary_var: 0,
+    test: success: 0, fail: 0, success rate: NaN%,
+}
+UNSAT

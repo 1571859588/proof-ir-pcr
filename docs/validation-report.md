@@ -175,3 +175,32 @@ reaches a primary input.
 This check is a structural prototype. It does not yet prove arbitrary
 multi-module contract semantics or clock-domain properties.
 
+## Baseline comparison pilot
+
+Command:
+
+```bash
+make baseline-check
+```
+
+Report:
+
+```text
+results/baseline-comparison/20261220T110838Z/baseline-comparison.json
+```
+
+The same-model pilot compares direct rIC3 plus Certifaiger, PCR
+`LEAF_AIGER`, PCR symbolic composition, and a naive leaf-only baseline. All
+five HWMCC24 cases pass direct certification and PCR leaf verification. The
+projection case passes direct checks and the composed PCR route.
+
+The adversarial mutation changes the refinement transition condition to a
+constant violation. The naive baseline accepts because it only checks the
+abstract leaf. PCR rejects with `SYMBOLIC_REFINEMENT_FAILED`. This supports the
+security value of checking reduction side conditions, while the pilot does not
+support a performance or scalability claim.
+
+Pono, ABC, cvc5, and Carcara are explicitly marked `NOT TESTED` in the report
+because they were unavailable in the current environment. Memory usage and
+enforced resource limits are also `NOT TESTED`.
+

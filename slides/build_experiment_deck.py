@@ -321,7 +321,41 @@ add_card(slide, "SAT side conditions", "initial · transition · bad-state\nall 
 add_text(slide, "Observed result", 0.92, 5.65, 1.8, 0.3, 14, BLUE, True)
 add_text(slide, "The abstract witness is independently checked by Certifaiger, then the PCR kernel replays the symbolic side-condition checker.", 0.92, 6.05, 10.9, 0.45, 15, INK)
 
-# 12. conclusion
+# 12. baseline comparison
+slide = new_slide("Baseline 对比", "同一投影案例上的结果与篡改响应", "results")
+headers = ["方法", "正例", "篡改 refinement", "检查内容"]
+rows = [
+    ["direct rIC3 + Certifaiger", "ACCEPT", "未适用", "单模型安全 + witness"],
+    ["PCR LEAF_AIGER", "ACCEPT", "未适用", "叶子证书 + 哈希复验"],
+    ["PCR symbolic composition", "ACCEPT", "REJECT", "叶子 + refinement side-condition"],
+    ["naive leaf-only baseline", "ACCEPT", "ACCEPT", "只检查抽象叶子"],
+]
+table = slide.shapes.add_table(len(rows) + 1, len(headers), Inches(0.85), Inches(1.95), Inches(11.7), Inches(2.65)).table
+widths = [3.1, 1.6, 2.0, 4.0]
+for index, width in enumerate(widths):
+    table.columns[index].width = Inches(width)
+for index, header in enumerate(headers):
+    cell = table.cell(0, index)
+    cell.text = header
+    cell.fill.solid(); cell.fill.fore_color.rgb = LIGHT_BLUE
+    for paragraph in cell.text_frame.paragraphs:
+        paragraph.alignment = PP_ALIGN.CENTER
+        for run in paragraph.runs:
+            run.font.name = "Aptos"; run.font.size = Pt(11); run.font.bold = True; run.font.color.rgb = BLUE
+for row_index, row in enumerate(rows, 1):
+    for column_index, value in enumerate(row):
+        cell = table.cell(row_index, column_index)
+        cell.text = value
+        cell.fill.solid(); cell.fill.fore_color.rgb = WHITE if row_index % 2 else PALE
+        for paragraph in cell.text_frame.paragraphs:
+            paragraph.alignment = PP_ALIGN.CENTER if column_index in (1, 2) else PP_ALIGN.LEFT
+            for run in paragraph.runs:
+                run.font.name = "Aptos"; run.font.size = Pt(11); run.font.color.rgb = GREEN if value in {"ACCEPT", "REJECT"} else INK
+add_text(slide, "对抗性结论", 0.9, 5.05, 1.7, 0.3, 15, BLUE, True)
+add_text(slide, "naive baseline 在 refinement 被破坏后仍接受，PCR 返回 SYMBOLIC_REFINEMENT_FAILED。", 0.9, 5.5, 10.9, 0.42, 17, INK, True)
+add_text(slide, "Pono / ABC / cvc5 / Carcara 由于当前环境不可用，标记为 NOT TESTED。", 0.9, 6.25, 10.9, 0.3, 12, MUTED)
+
+# 13. conclusion
 slide = new_slide("结论与下一步", "首轮实验验证了证据导入、独立核验和规则拒绝机制", "conclusion")
 add_card(slide, "已经完成", "5/5 HWMCC AIGER\n8/8 正反例\n9/9 单元测试\nRTL 端到端通过", 0.9, 1.95, 3.55, 2.05, GREEN)
 add_card(slide, "当前边界", "真实跨模型精化规模仍小\n契约环尚未接入真实多模块 RTL\nLean 覆盖还不完整", 4.9, 1.95, 3.55, 2.05, RGBColor(196, 126, 53))

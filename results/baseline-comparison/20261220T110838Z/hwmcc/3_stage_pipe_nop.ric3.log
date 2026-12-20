@@ -1,0 +1,47 @@
+[11:08:44 INFO] the model to be checked: /work/benchmarks/hwmcc24/3_stage_pipe_nop.aig
+[11:08:44 INFO] origin ts has 2875 vars, 255 inputs, 199 latches, 3917 clauses, 1 constraints
+[11:08:44 INFO] trivial simplified ts: 814 vars, 223 inputs, 150 latches, 2358 clauses, 1 constraints
+[11:08:44 INFO] scorr: eliminates 5 latchs out of 150 in 0.05s
+[11:08:44 INFO] scorr: simplified ts: 801 vars, 223 inputs, 145 latches, 2323 clauses, 1 constraints
+[11:08:44 INFO] frts: eliminates 4 out of 801 vars in 0.00s
+[11:08:44 INFO] frts: simplified ts: 792 vars, 223 inputs, 145 latches, 2290 clauses, 1 constraints
+[11:08:44 INFO] preprocessed ts has 792 vars, 223 inputs, 145 latches, 2290 clauses, 1 constraints
+[11:08:44 INFO] IC3 found no counterexample up to depth 0
+[11:08:44 INFO] IC3 found no counterexample up to depth 1
+[11:08:44 INFO] IC3 found no counterexample up to depth 2
+[11:08:44 INFO] IC3 found no counterexample up to depth 3
+[11:08:44 INFO] IC3 found no counterexample up to depth 4
+[11:08:44 INFO] IC3 found no counterexample up to depth 5
+[11:08:44 INFO] IC3 proved the property
+[11:08:44 INFO] obligations: [0, 0, 0, 0, 0, 0, 1, 65]
+[11:08:44 INFO] frames [8]: 145 3 4 1 64 0 68 135 
+[11:08:44 INFO] SolverStatistic {
+    num_solve: 3358,
+    avg_solve_time: 23.517µs,
+    avg_decide_var: 0.590123,
+    num_simplify_subsume: 0,
+    num_simplify_self_subsume: 0,
+}
+[11:08:44 INFO] Statistic {
+    time: 0.24s,
+    num_mic: 278,
+    avg_mic_cube_len: 3.154676,
+    avg_po_cube_len: 54.184300,
+    mic_drop: success: 5, fail: 871, success rate: 0.57%,
+    num_down: 876,
+    num_down_sat: 1149,
+    ctp: success: 0, fail: 267, success rate: 0.00%,
+    block: Block {
+        overall_time: 127.242366ms,
+        get_bad_time: 71 times in 3.917259ms,
+        blocked_time: 405 times in 7.994161ms,
+        get_pred_time: 53.232413ms,
+        mic_time: 92.056658ms,
+        push_time: 1.76553ms,
+    },
+    overall_propagate_time: 5.027072ms,
+    xor_gen: success: 0, fail: 0, success rate: NaN%,
+    num_auxiliary_var: 0,
+    test: success: 0, fail: 0, success rate: NaN%,
+}
+UNSAT

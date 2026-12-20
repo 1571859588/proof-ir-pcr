@@ -1,0 +1,192 @@
+{
+  "timestamp": "20261220T110838Z",
+  "protocol": {
+    "same_models": true,
+    "same_property": "aiger:bad",
+    "resource_limits": "not enforced in this pilot",
+    "memory_measurement": "NOT TESTED",
+    "parallelism": "single Docker process per run"
+  },
+  "tool_versions": {
+    "ric3_image": "gipsyh/ric3:1.6",
+    "yosys_image": "hdlc/yosys",
+    "certifaiger": "/mnt/gfs/nyt1/sci/proof-ir-pcr/external/certifaiger/bin/certifaiger",
+    "pono": "NOT TESTED",
+    "abc": "NOT TESTED",
+    "cvc5": "NOT TESTED",
+    "carcara": "NOT TESTED"
+  },
+  "hwmcc24": [
+    {
+      "accepted": true,
+      "error_code": null,
+      "wall_time_s": 1.139669,
+      "direct": {
+        "model": "benchmarks/hwmcc24/simple_MAC_no_stall.aig",
+        "ric3_return_code": 0,
+        "ric3_unsat": true,
+        "ric3_wall_time_s": 1.102693,
+        "certifaiger_return_code": 0,
+        "certifaiger_wall_time_s": 0.017557,
+        "model_stats": {
+          "vars": 235,
+          "inputs": 28,
+          "latches": 27,
+          "clauses": 271,
+          "constraints": 3,
+          "reported_time_s": 0.03
+        },
+        "accepted": true
+      },
+      "graph_nodes": 1,
+      "graph_edges": 0
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "wall_time_s": 1.097819,
+      "direct": {
+        "model": "benchmarks/hwmcc24/vpipe_arb_start.aig",
+        "ric3_return_code": 0,
+        "ric3_unsat": true,
+        "ric3_wall_time_s": 1.062488,
+        "certifaiger_return_code": 0,
+        "certifaiger_wall_time_s": 0.015376,
+        "model_stats": {
+          "vars": 235,
+          "inputs": 28,
+          "latches": 27,
+          "clauses": 271,
+          "constraints": 3,
+          "reported_time_s": 0.03
+        },
+        "accepted": true
+      },
+      "graph_nodes": 1,
+      "graph_edges": 0
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "wall_time_s": 1.233731,
+      "direct": {
+        "model": "benchmarks/hwmcc24/simple_MAC_stall.aig",
+        "ric3_return_code": 0,
+        "ric3_unsat": true,
+        "ric3_wall_time_s": 1.200916,
+        "certifaiger_return_code": 0,
+        "certifaiger_wall_time_s": 0.013232,
+        "model_stats": {
+          "vars": 291,
+          "inputs": 30,
+          "latches": 27,
+          "clauses": 363,
+          "constraints": 1,
+          "reported_time_s": 0.05
+        },
+        "accepted": true
+      },
+      "graph_nodes": 1,
+      "graph_edges": 0
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "wall_time_s": 1.190068,
+      "direct": {
+        "model": "benchmarks/hwmcc24/vpipe_arb_start_stall.aig",
+        "ric3_return_code": 0,
+        "ric3_unsat": true,
+        "ric3_wall_time_s": 1.158334,
+        "certifaiger_return_code": 0,
+        "certifaiger_wall_time_s": 0.012813,
+        "model_stats": {
+          "vars": 291,
+          "inputs": 30,
+          "latches": 27,
+          "clauses": 363,
+          "constraints": 1,
+          "reported_time_s": 0.05
+        },
+        "accepted": true
+      },
+      "graph_nodes": 1,
+      "graph_edges": 0
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "wall_time_s": 1.443818,
+      "direct": {
+        "model": "benchmarks/hwmcc24/3_stage_pipe_nop.aig",
+        "ric3_return_code": 0,
+        "ric3_unsat": true,
+        "ric3_wall_time_s": 1.400525,
+        "certifaiger_return_code": 0,
+        "certifaiger_wall_time_s": 0.018946,
+        "model_stats": {
+          "vars": 2875,
+          "inputs": 255,
+          "latches": 199,
+          "clauses": 3917,
+          "constraints": 1,
+          "reported_time_s": 0.24
+        },
+        "accepted": true
+      },
+      "graph_nodes": 1,
+      "graph_edges": 0
+    }
+  ],
+  "symbolic_projection": {
+    "concrete_direct": {
+      "model": "results/symbolic-refinement/20261220T104142Z/concrete.aig",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "ric3_wall_time_s": 1.156519,
+      "certifaiger_return_code": 0,
+      "certifaiger_wall_time_s": 0.011776,
+      "model_stats": {
+        "vars": 17,
+        "inputs": 1,
+        "latches": 2,
+        "clauses": 23,
+        "constraints": 0,
+        "reported_time_s": 0.0
+      },
+      "accepted": true
+    },
+    "abstract_direct": {
+      "model": "results/symbolic-refinement/20261220T104142Z/abstract.aig",
+      "ric3_return_code": 0,
+      "ric3_unsat": true,
+      "ric3_wall_time_s": 1.165619,
+      "certifaiger_return_code": 0,
+      "certifaiger_wall_time_s": 0.011741,
+      "model_stats": {
+        "vars": 17,
+        "inputs": 1,
+        "latches": 2,
+        "clauses": 23,
+        "constraints": 0,
+        "reported_time_s": 0.0
+      },
+      "accepted": true
+    },
+    "pcr_symbolic": {
+      "accepted": true,
+      "error_code": null,
+      "wall_time_s": 1.219654,
+      "graph_nodes": 2,
+      "graph_edges": 1
+    },
+    "naive_and_or": {
+      "positive_accepted": true,
+      "mutated_accepted": true
+    },
+    "mutated_pcr": {
+      "accepted": false,
+      "error_code": "SYMBOLIC_REFINEMENT_FAILED"
+    }
+  }
+}

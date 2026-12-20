@@ -19,6 +19,7 @@ Implement a small PCR checker kernel and a reproducible validation suite.
 11. `SIMULATION_SYMBOLIC` checks a hash-bound Yosys SAT refinement miter.
 12. `scripts/run_symbolic_refinement_pipeline.py` runs the first concrete-to-abstract projection experiment.
 13. `scripts/check_moore_output.py` performs a structural Moore output-cone check on Yosys JSON.
+14. `scripts/run_baseline_comparison.py` runs the direct, PCR, and naive baseline pilot.
 
 ## Validation
 

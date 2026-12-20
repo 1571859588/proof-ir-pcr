@@ -19,4 +19,7 @@ moore-check:
 	python3 scripts/check_moore_output.py \
 		examples/rtl/pcr_projection_abstract.v pcr_projection_abstract bad
 
-.PHONY: test check lean-check symbolic-check moore-check
+baseline-check:
+	python3 scripts/run_baseline_comparison.py
+
+.PHONY: test check lean-check symbolic-check moore-check baseline-check
