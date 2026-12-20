@@ -93,6 +93,15 @@ class PCRCheckerTests(unittest.TestCase):
         self.assertFalse(rejected.accepted)
         self.assertEqual(rejected.error_code, "EVIDENCE_HASH_MISMATCH")
 
+    def test_internal_invariant_is_checked(self):
+        path = ROOT / "examples" / "case01_valid_full_route.json"
+        with path.open(encoding="utf-8") as stream:
+            data = json.load(stream)
+        data["nodes"]["abstract"]["invariant"] = ["a_err"]
+        verdict = verify_graph(graph_from_dict(data))
+        self.assertFalse(verdict.accepted)
+        self.assertEqual(verdict.error_code, "INVALID_INVARIANT")
+
 
 if __name__ == "__main__":
     unittest.main()

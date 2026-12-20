@@ -112,3 +112,66 @@ The current Lean encoding covers:
 
 Contract-cycle soundness and k-induction are not yet encoded in Lean.
 
+## Symbolic refinement experiment
+
+Command:
+
+```bash
+make symbolic-check
+```
+
+Latest successful manifest:
+
+```text
+artifacts/symbolic-refinement/20261220T104142Z/manifest.json
+```
+
+Result: **PASS**. The experiment performs the following route:
+
+```text
+pcr_projection_concrete.v
+  -> concrete AIGER
+pcr_projection_abstract.v
+  -> abstract AIGER
+  -> rIC3 UNSAT
+  -> Certifaiger
+  -> Yosys SAT side-condition miter
+  -> SIMULATION_SYMBOLIC
+  -> PCR ACCEPT
+```
+
+The side-condition miter proves `init_violation = 0`, `step_violation = 0`,
+`bad_violation = 0`, and their disjunction. The abstraction removes the
+irrelevant `payload` register and uses the counter-state projection as the
+relation. The miter and both AIGER models are SHA-256 bound in the PCR graph.
+
+This is a focused P0 experiment. The miter is currently authored for this
+projection case and checked by Yosys SAT. Generic abstraction synthesis,
+Carcara/cake_lpr proof replay, and large-state symbolic refinement remain open.
+
+Gemini's second read-only audit classifies this as a real feasibility study for
+`SIMULATION_SYMBOLIC`. It confirms the three side conditions and recommends
+describing the miter as hand-authored for this projection case. The result does
+not support a claim of generic abstraction synthesis or standalone replay of a
+refinement proof object.
+
+The negative mutation test changes `step_violation` to a constant one. Yosys
+returns a nonzero status and reports a failed proof, so the mutated side
+condition is rejected.
+
+## Moore output structural check
+
+Command:
+
+```bash
+make moore-check
+```
+
+Result: **PASS** for `pcr_projection_abstract.bad`. The checker reports that
+the output cone is state-derived. A negative RTL example,
+`examples/rtl/pcr_non_moore_output.v`, is rejected because the output cone
+reaches a primary input.
+
+This check is a structural prototype. It does not yet prove arbitrary
+multi-module contract semantics or clock-domain properties.
+

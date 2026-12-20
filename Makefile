@@ -12,4 +12,11 @@ lean-check:
 		-v "$$(pwd):/work" -w /work leanprovercommunity/lean:latest \
 		-lc 'lean lean/PCRCore.lean'
 
-.PHONY: test check lean-check
+symbolic-check:
+	python3 scripts/run_symbolic_refinement_pipeline.py
+
+moore-check:
+	python3 scripts/check_moore_output.py \
+		examples/rtl/pcr_projection_abstract.v pcr_projection_abstract bad
+
+.PHONY: test check lean-check symbolic-check moore-check

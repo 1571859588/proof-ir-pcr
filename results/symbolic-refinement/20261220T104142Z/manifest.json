@@ -1,0 +1,20 @@
+{
+  "timestamp": "20261220T104142Z",
+  "concrete_rtl": "examples/rtl/pcr_projection_concrete.v",
+  "abstract_rtl": "examples/rtl/pcr_projection_abstract.v",
+  "miter": "artifacts/symbolic-refinement/20261220T104142Z/refinement_miter.v",
+  "concrete_aiger": "artifacts/symbolic-refinement/20261220T104142Z/concrete.aig",
+  "abstract_aiger": "artifacts/symbolic-refinement/20261220T104142Z/abstract.aig",
+  "witness": "artifacts/symbolic-refinement/20261220T104142Z/abstract.aag",
+  "yosys_concrete_return_code": 0,
+  "yosys_abstract_return_code": 0,
+  "ric3_return_code": 0,
+  "ric3_unsat": true,
+  "certifaiger_return_code": 0,
+  "symbolic_refinement_return_code": 0,
+  "moore_check_return_code": 0,
+  "moore_check_pass": true,
+  "pcr_graph": "artifacts/symbolic-refinement/20261220T104142Z/pcr_graph.json",
+  "pcr_return_code": 0,
+  "passed": true
+}

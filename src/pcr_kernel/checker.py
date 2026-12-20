@@ -5,6 +5,7 @@ from hashlib import sha256
 from os import environ
 from pathlib import Path
 import subprocess
+import sys
 from typing import Mapping
 
 from .models import (
@@ -18,12 +19,16 @@ from .models import (
     ProofNode,
     RefinementRelation,
     Rule,
+    SymbolicRefinementEvidence,
     TransitionSystem,
 )
 
 
 DEFAULT_CERTIFAIGER = (
     Path(__file__).resolve().parents[2] / "external/certifaiger/bin/certifaiger"
+)
+DEFAULT_SYMBOLIC_CHECKER = (
+    Path(__file__).resolve().parents[2] / "scripts/check_symbolic_refinement.py"
 )
 AIGER_BAD_PROPERTY = "aiger:bad"
 
@@ -97,6 +102,8 @@ def _check_rule(
         _check_leaf_bmc(node_id, node, graph)
     elif node.rule is Rule.SIMULATION:
         _check_simulation(node_id, node, graph)
+    elif node.rule is Rule.SIMULATION_SYMBOLIC:
+        _check_simulation_symbolic(node_id, node, graph, log)
     elif node.rule is Rule.PROMOTION_CT:
         _check_promotion_ct(node_id, node, graph, log)
     elif node.rule is Rule.PROMOTION_IND:
@@ -128,6 +135,22 @@ def _check_leaf_aiger(
     if node.invariant is None:
         raise PCRVerificationError(
             "MISSING_SIDE_CONDITION", f"node {node_id}: invariant is missing"
+        )
+    if node.obligation.depth.kind is not DepthKind.UNBOUNDED:
+        raise PCRVerificationError(
+            "DEPTH_TYPE_VIOLATION",
+            f"node {node_id}: AIGER invariant must certify an unbounded obligation",
+        )
+    model = graph.models[node.obligation.model_hash]
+    if not isinstance(model, TransitionSystem):
+        raise PCRVerificationError(
+            "MODEL_FORMAT_MISMATCH",
+            f"node {node_id}: internal invariant requires an explicit transition system",
+        )
+    if not check_inductive_invariant(model, node.invariant):
+        raise PCRVerificationError(
+            "INVALID_INVARIANT",
+            f"node {node_id}: invariant is not inductive or excludes bad states",
         )
 
 
@@ -212,17 +235,6 @@ def _file_sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
-    if node.obligation.depth.kind is not DepthKind.UNBOUNDED:
-        raise PCRVerificationError(
-            "DEPTH_TYPE_VIOLATION",
-            f"node {node_id}: AIGER invariant must certify an unbounded obligation",
-        )
-    model = graph.models[node.obligation.model_hash]
-    if not check_inductive_invariant(model, node.invariant):
-        raise PCRVerificationError(
-            "INVALID_INVARIANT",
-            f"node {node_id}: invariant is not inductive or excludes bad states",
-        )
 
 
 def _check_leaf_bmc(
@@ -303,6 +315,106 @@ def _check_simulation(
         raise PCRVerificationError(
             "INVALID_REFINEMENT",
             f"node {node_id}: refinement relation is not a sound simulation",
+        )
+
+
+def _check_simulation_symbolic(
+    node_id: str,
+    node: ProofNode,
+    graph: PCRGraph,
+    log: list[str],
+) -> None:
+    if len(node.children) != 1:
+        raise PCRVerificationError(
+            "INVALID_CHILDREN",
+            f"node {node_id}: SIMULATION_SYMBOLIC requires one child",
+        )
+    if node.refinement is None or node.symbolic_evidence is None:
+        raise PCRVerificationError(
+            "MISSING_SIDE_CONDITION",
+            f"node {node_id}: symbolic refinement evidence is missing",
+        )
+    child = graph.nodes[node.children[0]]
+    source = graph.models.get(node.obligation.model_hash)
+    target = graph.models.get(child.obligation.model_hash)
+    if not isinstance(source, AigerModel) or not isinstance(target, AigerModel):
+        raise PCRVerificationError(
+            "MODEL_FORMAT_MISMATCH",
+            f"node {node_id}: symbolic refinement requires AIGER source and target models",
+        )
+    if node.refinement.source_model != node.obligation.model_hash:
+        raise PCRVerificationError(
+            "REFINEMENT_DIRECTION",
+            f"node {node_id}: symbolic source model does not match parent model",
+        )
+    if node.refinement.target_model != child.obligation.model_hash:
+        raise PCRVerificationError(
+            "REFINEMENT_DIRECTION",
+            f"node {node_id}: symbolic target model does not match child model",
+        )
+    if node.obligation.property_hash != child.obligation.property_hash:
+        raise PCRVerificationError(
+            "PROPERTY_MISMATCH",
+            f"node {node_id}: parent and child properties differ",
+        )
+    if node.obligation.assumptions != child.obligation.assumptions:
+        raise PCRVerificationError(
+            "ASSUMPTION_MISMATCH",
+            f"node {node_id}: parent and child assumptions differ",
+        )
+    if not depth_implies(child.obligation.depth, node.obligation.depth):
+        raise PCRVerificationError(
+            "DEPTH_TYPE_VIOLATION",
+            f"node {node_id}: child depth does not imply parent depth",
+        )
+    evidence = node.symbolic_evidence
+    if evidence.source_model_sha256 != source.sha256:
+        raise PCRVerificationError(
+            "EVIDENCE_HASH_MISMATCH",
+            f"node {node_id}: symbolic source model identity differs",
+        )
+    if evidence.target_model_sha256 != target.sha256:
+        raise PCRVerificationError(
+            "EVIDENCE_HASH_MISMATCH",
+            f"node {node_id}: symbolic target model identity differs",
+        )
+    try:
+        miter_digest = _file_sha256(evidence.miter_path)
+    except OSError as error:
+        raise PCRVerificationError(
+            "MISSING_EVIDENCE_FILE",
+            f"node {node_id}: cannot read symbolic refinement miter: {error}",
+        ) from error
+    if miter_digest != evidence.miter_sha256:
+        raise PCRVerificationError(
+            "EVIDENCE_HASH_MISMATCH",
+            f"node {node_id}: symbolic refinement miter hash differs",
+        )
+    if not DEFAULT_SYMBOLIC_CHECKER.is_file():
+        raise PCRVerificationError(
+            "MISSING_EXTERNAL_CHECKER",
+            f"node {node_id}: symbolic refinement checker is unavailable",
+        )
+    log.append(
+        f"node {node_id}: checking symbolic refinement with {DEFAULT_SYMBOLIC_CHECKER}"
+    )
+    result = subprocess.run(
+        [
+            str(Path(sys.executable)),
+            str(DEFAULT_SYMBOLIC_CHECKER),
+            str(evidence.miter_path),
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        check=False,
+    )
+    if result.stdout.strip():
+        log.append(f"node {node_id}: symbolic checker output: {result.stdout.strip()}")
+    if result.returncode != 0 or "PCR_SYMBOLIC_REFINEMENT_PASS" not in result.stdout:
+        raise PCRVerificationError(
+            "SYMBOLIC_REFINEMENT_FAILED",
+            f"node {node_id}: symbolic refinement side-condition failed",
         )
 
 

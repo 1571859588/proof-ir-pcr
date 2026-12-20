@@ -10,5 +10,9 @@ runs:
 - PCR verification logs,
 - machine-readable manifests.
 
+The symbolic refinement snapshot is under `symbolic-refinement/`. Its negative
+mutation log records a failed Yosys proof after the transition side condition
+was deliberately corrupted.
+
 The `artifacts/` directory remains a local, timestamped output area and is not
 tracked by Git. Re-run the pipeline scripts to regenerate equivalent results.

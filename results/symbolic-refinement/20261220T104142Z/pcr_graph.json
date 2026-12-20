@@ -1,0 +1,62 @@
+{
+  "models": {
+    "5f3cd577c339b0f8215a90d38dd64dc396ce5a07e4e8df10703fb78ba55d7360": {
+      "format": "aiger",
+      "path": "concrete.aig",
+      "sha256": "5f3cd577c339b0f8215a90d38dd64dc396ce5a07e4e8df10703fb78ba55d7360"
+    },
+    "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2": {
+      "format": "aiger",
+      "path": "abstract.aig",
+      "sha256": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2"
+    }
+  },
+  "root": "symbolic_refinement",
+  "nodes": {
+    "symbolic_refinement": {
+      "rule": "SIMULATION_SYMBOLIC",
+      "obligation": {
+        "model": "5f3cd577c339b0f8215a90d38dd64dc396ce5a07e4e8df10703fb78ba55d7360",
+        "property": "aiger:bad",
+        "assumptions": [],
+        "depth": {
+          "kind": "U"
+        }
+      },
+      "children": [
+        "abstract_leaf"
+      ],
+      "refinement": {
+        "source_model": "5f3cd577c339b0f8215a90d38dd64dc396ce5a07e4e8df10703fb78ba55d7360",
+        "target_model": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2",
+        "pairs": []
+      },
+      "symbolic_evidence": {
+        "format": "yosys-sat-refinement",
+        "miter_path": "refinement_miter.v",
+        "miter_sha256": "221574c7bbbf8441abeb943a57c4006748f5cd0e5443e3a5223cfc15b345ed22",
+        "source_model_sha256": "5f3cd577c339b0f8215a90d38dd64dc396ce5a07e4e8df10703fb78ba55d7360",
+        "target_model_sha256": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2"
+      }
+    },
+    "abstract_leaf": {
+      "rule": "LEAF_AIGER",
+      "obligation": {
+        "model": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2",
+        "property": "aiger:bad",
+        "assumptions": [],
+        "depth": {
+          "kind": "U"
+        }
+      },
+      "children": [],
+      "evidence": {
+        "format": "certifaiger",
+        "model_path": "abstract.aig",
+        "witness_path": "abstract.aag",
+        "model_sha256": "6952091ce91e554327d0fef705d901757ca8ba42326128cd3551d296f09221e2",
+        "witness_sha256": "6aa3e128148b8c088ea2f02c0d6c19d54bfa50f2743f2cdc184f16dc11f094b7"
+      }
+    }
+  }
+}

@@ -16,6 +16,9 @@ Implement a small PCR checker kernel and a reproducible validation suite.
 8. `lean/PCRCore.lean` machine-checks soundness for invariant leaves, simulation refinement, and CT promotion.
 9. `examples/` contains positive and negative cases and the safe-counter RTL.
 10. `tests/test_checker.py` asserts rule behavior and witness tamper detection.
+11. `SIMULATION_SYMBOLIC` checks a hash-bound Yosys SAT refinement miter.
+12. `scripts/run_symbolic_refinement_pipeline.py` runs the first concrete-to-abstract projection experiment.
+13. `scripts/check_moore_output.py` performs a structural Moore output-cone check on Yosys JSON.
 
 ## Validation
 

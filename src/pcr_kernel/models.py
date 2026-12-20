@@ -10,6 +10,7 @@ class Rule(str, Enum):
     LEAF_AIGER = "LEAF_AIGER"
     LEAF_BMC = "LEAF_BMC"
     SIMULATION = "SIMULATION"
+    SIMULATION_SYMBOLIC = "SIMULATION_SYMBOLIC"
     PROMOTION_CT = "PROMOTION_CT"
     PROMOTION_IND = "PROMOTION_IND"
     CONTRACT = "CONTRACT"
@@ -166,6 +167,42 @@ class AigerEvidence:
 
 
 @dataclass(frozen=True)
+class SymbolicRefinementEvidence:
+    miter_path: Path
+    miter_sha256: str
+    source_model_sha256: str
+    target_model_sha256: str
+
+    @classmethod
+    def from_dict(
+        cls,
+        data: Mapping[str, Any],
+        base_path: Path,
+    ) -> SymbolicRefinementEvidence:
+        if data.get("format") != "yosys-sat-refinement":
+            raise ValueError("unsupported symbolic refinement evidence format")
+        miter_path = data.get("miter_path")
+        miter_sha256 = data.get("miter_sha256")
+        source_model_sha256 = data.get("source_model_sha256")
+        target_model_sha256 = data.get("target_model_sha256")
+        if not isinstance(miter_path, str) or not miter_path:
+            raise ValueError("symbolic refinement miter path is required")
+        for name, value in (
+            ("miter_sha256", miter_sha256),
+            ("source_model_sha256", source_model_sha256),
+            ("target_model_sha256", target_model_sha256),
+        ):
+            if not isinstance(value, str) or len(value) != 64:
+                raise ValueError(f"{name} must be a SHA-256 digest")
+        return cls(
+            miter_path=(base_path / miter_path).resolve(),
+            miter_sha256=miter_sha256,
+            source_model_sha256=source_model_sha256,
+            target_model_sha256=target_model_sha256,
+        )
+
+
+@dataclass(frozen=True)
 class ProofNode:
     rule: Rule
     obligation: Obligation
@@ -176,6 +213,7 @@ class ProofNode:
     induction_k: int | None
     contract_edges: tuple[ContractEdge, ...]
     evidence: AigerEvidence | None
+    symbolic_evidence: SymbolicRefinementEvidence | None
 
     @classmethod
     def from_dict(
@@ -189,6 +227,7 @@ class ProofNode:
         invariant_data = data.get("invariant")
         contract_data = data.get("contract_edges", [])
         evidence_data = data.get("evidence")
+        symbolic_evidence_data = data.get("symbolic_evidence")
         return cls(
             rule=Rule(data["rule"]),
             obligation=Obligation.from_dict(data["obligation"]),
@@ -209,6 +248,11 @@ class ProofNode:
             evidence=(
                 AigerEvidence.from_dict(evidence_data, base_path)
                 if evidence_data is not None
+                else None
+            ),
+            symbolic_evidence=(
+                SymbolicRefinementEvidence.from_dict(symbolic_evidence_data, base_path)
+                if symbolic_evidence_data is not None
                 else None
             ),
         )

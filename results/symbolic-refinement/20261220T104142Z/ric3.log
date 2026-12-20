@@ -1,0 +1,45 @@
+[10:41:45 INFO] the model to be checked: /work/artifacts/symbolic-refinement/20261220T104142Z/abstract.aig
+[10:41:45 WARN] property not found, moved 1 outputs to bad properties
+[10:41:45 INFO] origin ts has 17 vars, 1 inputs, 2 latches, 23 clauses, 0 constraints
+[10:41:45 INFO] trivial simplified ts: 6 vars, 1 inputs, 2 latches, 12 clauses, 0 constraints
+[10:41:45 INFO] scorr: eliminates 0 latchs out of 2 in 0.00s
+[10:41:45 INFO] scorr: simplified ts: 6 vars, 1 inputs, 2 latches, 12 clauses, 0 constraints
+[10:41:45 INFO] frts: eliminates 0 out of 6 vars in 0.00s
+[10:41:45 INFO] frts: simplified ts: 6 vars, 1 inputs, 2 latches, 12 clauses, 0 constraints
+[10:41:45 INFO] preprocessed ts has 6 vars, 1 inputs, 2 latches, 12 clauses, 0 constraints
+[10:41:45 INFO] IC3 found no counterexample up to depth 0
+[10:41:45 INFO] IC3 found no counterexample up to depth 1
+[10:41:45 INFO] IC3 found no counterexample up to depth 2
+[10:41:45 INFO] IC3 proved the property
+[10:41:45 INFO] obligations: [0, 0, 0, 0, 1]
+[10:41:45 INFO] frames [5]: 2 1 0 1 0 
+[10:41:45 INFO] SolverStatistic {
+    num_solve: 11,
+    avg_solve_time: 1.4µs,
+    avg_decide_var: 1.778788,
+    num_simplify_subsume: 0,
+    num_simplify_self_subsume: 0,
+}
+[10:41:45 INFO] Statistic {
+    time: 0.00s,
+    num_mic: 2,
+    avg_mic_cube_len: 1.500000,
+    avg_po_cube_len: 2.000000,
+    mic_drop: success: 0, fail: 3, success rate: 0.00%,
+    num_down: 3,
+    num_down_sat: 2,
+    ctp: success: 0, fail: 1, success rate: 0.00%,
+    block: Block {
+        overall_time: 41.17µs,
+        get_bad_time: 4 times in 5.725000µs,
+        blocked_time: 2 times in 3.152000µs,
+        get_pred_time: 11.144µs,
+        mic_time: 16.844µs,
+        push_time: 113ns,
+    },
+    overall_propagate_time: 9.188µs,
+    xor_gen: success: 0, fail: 0, success rate: NaN%,
+    num_auxiliary_var: 0,
+    test: success: 0, fail: 0, success rate: NaN%,
+}
+UNSAT

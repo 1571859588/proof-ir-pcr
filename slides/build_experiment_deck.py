@@ -306,7 +306,22 @@ add_bullets(slide, [
     "contract-cycle 和 k-induction 还需要补充形式化。",
 ], 0.95, 4.78, 9.8, 1.35, 14)
 
-# 11. conclusion
+# 11. P0 symbolic refinement
+slide = new_slide("P0：符号化精化案例", "固定投影抽象上的第一条异构闭合路线", "results")
+for x, text_value in [(0.9, "Concrete U"), (3.05, "SIMULATION_SYMBOLIC"), (6.0, "Abstract U"), (8.2, "LEAF_AIGER"), (10.75, "PCR ACCEPT")]:
+    width = 1.55 if text_value not in {"SIMULATION_SYMBOLIC", "PCR ACCEPT"} else 2.25 if text_value == "SIMULATION_SYMBOLIC" else 1.45
+    fill = RGBColor(231, 246, 236) if text_value == "PCR ACCEPT" else LIGHT_BLUE
+    color = GREEN if text_value == "PCR ACCEPT" else BLUE
+    add_label_box(slide, text_value, x, 2.2, width, 0.58, fill, color, 11)
+for x in [2.62, 5.52, 8.42, 10.28]:
+    add_arrow(slide, x, 2.4, 0.28, 0.14)
+add_card(slide, "Concrete RTL", "counter + payload register", 0.9, 3.65, 3.4, 1.25)
+add_card(slide, "Abstract RTL", "payload removed\nstate projection retained", 4.95, 3.65, 3.4, 1.25, RGBColor(104, 87, 181))
+add_card(slide, "SAT side conditions", "initial · transition · bad-state\nall proved UNSAT by Yosys", 9.0, 3.65, 3.4, 1.25, GREEN)
+add_text(slide, "Observed result", 0.92, 5.65, 1.8, 0.3, 14, BLUE, True)
+add_text(slide, "The abstract witness is independently checked by Certifaiger, then the PCR kernel replays the symbolic side-condition checker.", 0.92, 6.05, 10.9, 0.45, 15, INK)
+
+# 12. conclusion
 slide = new_slide("结论与下一步", "首轮实验验证了证据导入、独立核验和规则拒绝机制", "conclusion")
 add_card(slide, "已经完成", "5/5 HWMCC AIGER\n8/8 正反例\n9/9 单元测试\nRTL 端到端通过", 0.9, 1.95, 3.55, 2.05, GREEN)
 add_card(slide, "当前边界", "真实跨模型精化规模仍小\n契约环尚未接入真实多模块 RTL\nLean 覆盖还不完整", 4.9, 1.95, 3.55, 2.05, RGBColor(196, 126, 53))

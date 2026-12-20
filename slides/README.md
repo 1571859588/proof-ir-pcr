@@ -22,5 +22,7 @@ The deck summarizes:
 The current deck uses a minimal white layout with restrained blue accents. It
 includes supporting diagrams for the PCR proof graph, the evidence toolchain,
 the benchmark timing data, the RTL path, and the Lean theorem structure.
+It also includes the new P0 symbolic refinement case study with its three SAT
+side conditions.
 
 The measured data are taken from the verified result snapshots under `results/`.
